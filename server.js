@@ -23,6 +23,14 @@ app.use(helmet.xssFilter()); // Prevenir XSS
 app.use(nocache()); // No cachear nada
 app.use(helmet.hidePoweredBy({ setTo: 'PHP 7.4.3' })); // Spoofing del header
 
+app.use(function (req, res, next) {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  res.set('Surrogate-Control', 'no-store');
+  next();
+});
+
 app.use('/public', express.static(process.cwd() + '/public'));
 app.use('/assets', express.static(process.cwd() + '/assets'));
 
